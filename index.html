@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DigiLib UMSU — Versi A</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0c10;
+        --bg2: #111318;
+        --bg3: #181c24;
+        --card: #13161e;
+        --border: #252a38;
+        --primary: #7c6af5;
+        --primary-lt: #a89af9;
+        --accent: #f5a623;
+        --glow: rgba(124, 106, 245, 0.18);
+        --text: #e2e4ee;
+        --muted: #6b7291;
+        --success: #3ecf8e;
+        --error: #f56565;
+        --font-h: 'Syne', sans-serif;
+        --font-b: 'Outfit', sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-b);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* ── NAVBAR ── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6%;
+        height: 62px;
+        background: rgba(10, 12, 16, 0.96);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-h);
+        font-size: 1.05rem;
+      }
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        background: var(--primary);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--primary);
+      }
+      .brand span {
+        color: var(--primary-lt);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2px;
+      }
+      .nav-links a {
+        padding: 5px 14px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+      .nav-links a:hover {
+        color: var(--primary-lt);
+        background: var(--glow);
+      }
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        padding: 0 6%;
+        gap: 60px;
+        background:
+          radial-gradient(ellipse at 70% 50%, rgba(124, 106, 245, 0.08) 0%, transparent 60%),
+          var(--bg);
+        position: relative;
+        overflow: hidden;
+      }
+      #hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 60px,
+            rgba(255, 255, 255, 0.015) 60px,
+            rgba(255, 255, 255, 0.015) 61px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 60px,
+            rgba(255, 255, 255, 0.015) 60px,
+            rgba(255, 255, 255, 0.015) 61px
+          );
+      }
+      .hero-left {
+        flex: 1;
+        max-width: 560px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--primary-lt);
+        background: var(--glow);
+        border: 1px solid rgba(124, 106, 245, 0.3);
+        padding: 5px 14px;
+        border-radius: 20px;
+        margin-bottom: 24px;
+      }
+      .hero-tag::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--primary);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.4);
+        }
+      }
+      .hero-left h1 {
+        font-family: var(--font-h);
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -1px;
+        margin-bottom: 18px;
+      }
+      .hero-left h1 em {
+        font-style: normal;
+        color: var(--primary-lt);
+      }
+      .hero-sub {
+        font-size: 1rem;
+        color: var(--muted);
+        max-width: 420px;
+        margin-bottom: 36px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 11px 26px;
+        border-radius: 8px;
+        font-family: var(--font-b);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: all 0.22s;
+      }
+      .btn-p {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      .btn-p:hover {
+        background: var(--primary-lt);
+        box-shadow: 0 0 20px var(--glow);
+        transform: translateY(-2px);
+      }
+      .btn-o {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .btn-o:hover {
+        border-color: var(--primary);
+        color: var(--primary-lt);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+      }
+      .stat {
+        display: flex;
+        flex-direction: column;
+      }
+      .stat-n {
+        font-family: var(--font-h);
+        font-size: 1.6rem;
+        color: var(--primary-lt);
+      }
+      .stat-l {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 2px;
+      }
+      .hero-right {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+      .terminal {
+        width: 320px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .term-bar {
+        background: var(--bg2);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .td1 {
+        background: #f56565;
+      }
+      .td2 {
+        background: var(--accent);
+      }
+      .td3 {
+        background: var(--success);
+      }
+      .term-title {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-left: 8px;
+      }
+      .term-body {
+        padding: 20px;
+        font-size: 0.82rem;
+        line-height: 1.8;
+      }
+      .tc-g {
+        color: var(--success);
+      }
+      .tc-p {
+        color: var(--primary-lt);
+      }
+      .tc-m {
+        color: var(--muted);
+      }
+      .tc-a {
+        color: var(--accent);
+      }
+
+      /* ── SECTION COMMON ── */
+      section {
+        padding: 88px 6%;
+      }
+      .sec-head {
+        text-align: center;
+        margin-bottom: 52px;
+      }
+      .sec-head h2 {
+        font-family: var(--font-h);
+        font-size: 2rem;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+      }
+      .sec-head h2 em {
+        font-style: normal;
+        color: var(--primary-lt);
+      }
+      .sec-head p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* ── LAYANAN ── */
+      #layanan {
+        background: var(--bg2);
+      }
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+      }
+      .card {
+        flex: 1 1 200px;
+        max-width: 240px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 26px 20px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+      .card:hover::before {
+        transform: scaleX(1);
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(124, 106, 245, 0.3);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      }
+      .card-ico {
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        font-family: var(--font-h);
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+      .card p {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+      .card-tag {
+        font-size: 0.7rem;
+        color: var(--primary-lt);
+        background: rgba(124, 106, 245, 0.1);
+        padding: 3px 10px;
+        border-radius: 20px;
+        display: inline-block;
+        border: 1px solid rgba(124, 106, 245, 0.2);
+      }
+
+      /* ── KOLEKSI ── */
+      #koleksi {
+        background: var(--bg);
+      }
+      .koleksi {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .buku {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        width: 190px;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+      .buku:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 8px 30px rgba(124, 106, 245, 0.15);
+      }
+      .buku-cover {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.8rem;
+      }
+      .buku-info {
+        padding: 14px;
+        border-top: 1px solid var(--border);
+      }
+      .buku-info h4 {
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .buku-info p {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .buku-rate {
+        color: var(--accent);
+        font-size: 0.8rem;
+      }
+
+      /* ── FORM ── */
+      #peminjaman {
+        background: var(--bg2);
+      }
+      .form-wrap {
+        max-width: 620px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px;
+      }
+      .fg {
+        margin-bottom: 20px;
+      }
+      .fg label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 7px;
+      }
+      .req {
+        color: var(--error);
+      }
+      .fg input,
+      .fg select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--font-b);
+        font-size: 0.9rem;
+        color: var(--text);
+        background: var(--bg3);
+        outline: none;
+        transition: all 0.2s;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+      .fg input:focus,
+      .fg select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(124, 106, 245, 0.12);
+      }
+      .fg input::placeholder {
+        color: var(--muted);
+      }
+      .fg input.valid {
+        border-color: var(--success);
+      }
+      .fg input.invalid,
+      .fg select.invalid {
+        border-color: var(--error);
+      }
+      .rg,
+      .cg {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .rl,
+      .cl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+        color: var(--text);
+      }
+      .rl:hover,
+      .cl:hover {
+        border-color: var(--primary);
+        background: var(--glow);
+      }
+      .rl input,
+      .cl input {
+        accent-color: var(--primary);
+      }
+      .err {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--error);
+        margin-top: 4px;
+        min-height: 16px;
+      }
+      .form-act {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 28px;
+      }
+      .suc {
+        display: none;
+        margin-top: 16px;
+        padding: 12px 16px;
+        background: rgba(62, 207, 142, 0.1);
+        border: 1px solid rgba(62, 207, 142, 0.3);
+        border-radius: 8px;
+        color: var(--success);
+        font-size: 0.88rem;
+        font-weight: 500;
+      }
+
+      /* ── KATALOG ── */
+      #daftar-item {
+        background: var(--bg);
+      }
+      .k-ctrl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .add-f {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        flex: 1;
+      }
+      .add-f input {
+        padding: 9px 13px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--font-b);
+        font-size: 0.85rem;
+        color: var(--text);
+        background: var(--bg3);
+        outline: none;
+        transition: border-color 0.2s;
+        min-width: 120px;
+        flex: 1;
+      }
+      .add-f input:focus {
+        border-color: var(--primary);
+      }
+      .add-f input::placeholder {
+        color: var(--muted);
+      }
+      .k-count {
+        font-size: 0.78rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .k-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .k-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        animation: fi 0.3s ease;
+        transition: border-color 0.2s;
+      }
+      .k-row:hover {
+        border-color: rgba(124, 106, 245, 0.4);
+      }
+      @keyframes fi {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .k-num {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        flex-shrink: 0;
+        color: #fff;
+      }
+      .k-det {
+        flex: 1;
+      }
+      .k-judul {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+      }
+      .k-pen {
+        font-size: 0.77rem;
+        color: var(--muted);
+      }
+      .k-hrg {
+        font-weight: 600;
+        color: var(--primary-lt);
+        font-size: 0.88rem;
+        margin-right: 6px;
+      }
+      .btn-del {
+        background: rgba(245, 101, 101, 0.1);
+        color: var(--error);
+        border: 1px solid rgba(245, 101, 101, 0.2);
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: var(--font-b);
+      }
+      .btn-del:hover {
+        background: var(--error);
+        color: #fff;
+      }
+      .k-empty {
+        text-align: center;
+        padding: 36px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--bg2);
+        border-top: 1px solid var(--border);
+        padding: 48px 6% 20px;
+      }
+      .ft {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .ft-brand h3 {
+        font-family: var(--font-h);
+        font-size: 1.05rem;
+        color: var(--primary-lt);
+        margin-bottom: 4px;
+      }
+      .ft-brand p {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .ft-col h4 {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--primary-lt);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+      }
+      .ft-col ul {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .ft-col a {
+        font-size: 0.83rem;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .ft-col a:hover {
+        color: var(--primary-lt);
+      }
+      .ft-col p {
+        font-size: 0.83rem;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      .ft-bot {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* ── RESPONSIVE 768px ── */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 62px;
+          left: 0;
+          right: 0;
+          background: var(--bg2);
+          padding: 14px 6%;
+          border-bottom: 1px solid var(--border);
+          z-index: 99;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-toggle {
+          display: block;
+        }
+        #hero {
+          flex-direction: column;
+          min-height: auto;
+          padding-top: 56px;
+          padding-bottom: 56px;
+          text-align: center;
+        }
+        .hero-btns {
+          justify-content: center;
+        }
+        .hero-stats {
+          justify-content: center;
+        }
+        .terminal {
+          width: 100%;
+          max-width: 360px;
+        }
+        .cards {
+          flex-direction: column;
+          align-items: center;
+        }
+        .card {
+          max-width: 100%;
+          width: 100%;
+        }
+        .koleksi {
+          flex-direction: column;
+          align-items: center;
+        }
+        .buku {
+          width: 100%;
+          max-width: 300px;
+        }
+        .form-wrap {
+          padding: 24px 18px;
+        }
+        .form-act {
+          flex-direction: column;
+        }
+        .form-act .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .k-ctrl {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .add-f {
+          flex-direction: column;
+        }
+        .ft {
+          flex-direction: column;
+          gap: 24px;
+        }
+        section {
+          padding: 56px 6%;
+        }
+      }
+      @media (max-width: 480px) {
+        .rg,
+        .cg {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav id="navbar">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          DigiLib
+          <span>UMSU</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#koleksi">Koleksi</a></li>
+          <li><a href="#peminjaman">Pinjam</a></li>
+          <li><a href="#daftar-item">Katalog</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="hero">
+        <div class="hero-left">
+          <div class="hero-tag">Online Library System</div>
+          <h1>
+            Perpustakaan
+            <br />
+            <em>Digital</em>
+            <br />
+            UMSU
+          </h1>
+          <p class="hero-sub">
+            Akses ribuan koleksi buku, jurnal ilmiah, dan e-book secara online. Kapan saja, di mana
+            saja.
+          </p>
+          <div class="hero-btns">
+            <a href="#koleksi" class="btn btn-p">Jelajahi Koleksi</a>
+            <a href="#peminjaman" class="btn btn-o">Pinjam Buku</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-n">12.5K+</span>
+              <span class="stat-l">Buku</span>
+            </div>
+            <div class="stat">
+              <span class="stat-n">3.2K+</span>
+              <span class="stat-l">Jurnal</span>
+            </div>
+            <div class="stat">
+              <span class="stat-n">8K+</span>
+              <span class="stat-l">Anggota</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="terminal">
+            <div class="term-bar">
+              <div class="term-dot td1"></div>
+              <div class="term-dot td2"></div>
+              <div class="term-dot td3"></div>
+              <span class="term-title">digilib.umsu.ac.id</span>
+            </div>
+            <div class="term-body">
+              <p>
+                <span class="tc-g">✓</span>
+                <span class="tc-m">Sistem aktif</span>
+              </p>
+              <p>
+                <span class="tc-p">📚</span>
+                <span class="tc-m">12.500 koleksi</span>
+              </p>
+              <p>
+                <span class="tc-p">🔍</span>
+                <span class="tc-m">Pencarian tersedia</span>
+              </p>
+              <p>
+                <span class="tc-a">⚡</span>
+                <span class="tc-m">Akses 24/7</span>
+              </p>
+              <p>
+                <span class="tc-g">✓</span>
+                <span class="tc-m">Login aktif</span>
+              </p>
+              <br />
+              <p>
+                <span class="tc-p">></span>
+                <span class="tc-m">Selamat datang, Mahasiswa</span>
+              </p>
+              <p>
+                <span class="tc-p">></span>
+                <span class="tc-m">UMSU — Semester Genap 2025/2026</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYANAN -->
+      <section id="layanan">
+        <div class="sec-head">
+          <h2>
+            Layanan
+            <em>Kami</em>
+          </h2>
+          <p>Fitur lengkap untuk kebutuhan akademis Anda</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-ico">🔍</div>
+            <h3>Pencarian Buku</h3>
+            <p>Cari dari 12.500+ judul berdasarkan judul, penulis, atau ISBN secara instan.</p>
+            <span class="card-tag">Gratis · 24/7</span>
+          </div>
+          <div class="card">
+            <div class="card-ico">📖</div>
+            <h3>Baca Online</h3>
+            <p>Baca langsung di browser tanpa unduh, kompatibel semua perangkat.</p>
+            <span class="card-tag">HD Reader</span>
+          </div>
+          <div class="card">
+            <div class="card-ico">📥</div>
+            <h3>Unduh E-Book</h3>
+            <p>Unduh dalam format PDF, EPUB, atau MOBI untuk dibaca offline.</p>
+            <span class="card-tag">Multi-format</span>
+          </div>
+          <div class="card">
+            <div class="card-ico">🔔</div>
+            <h3>Notifikasi</h3>
+            <p>Pemberitahuan otomatis batas peminjaman dan ketersediaan buku.</p>
+            <span class="card-tag">Email · Push</span>
+          </div>
+          <div class="card">
+            <div class="card-ico">📊</div>
+            <h3>Riwayat Bacaan</h3>
+            <p>Lacak semua buku yang pernah Anda baca dalam satu dashboard.</p>
+            <span class="card-tag">Dashboard</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLEKSI -->
+      <section id="koleksi">
+        <div class="sec-head">
+          <h2>
+            Koleksi
+            <em>Unggulan</em>
+          </h2>
+          <p>Buku terpopuler minggu ini</p>
+        </div>
+        <div class="koleksi">
+          <div class="buku">
+            <div class="buku-cover" style="background: linear-gradient(135deg, #1a1060, #3d1fa8)">
+              💻
+            </div>
+            <div class="buku-info">
+              <h4>Pemrograman Web Dasar</h4>
+              <p>Dr. Ahmad Fauzi</p>
+              <div class="buku-rate">★★★★★</div>
+            </div>
+          </div>
+          <div class="buku">
+            <div class="buku-cover" style="background: linear-gradient(135deg, #0a3060, #1a5fb8)">
+              🧠
+            </div>
+            <div class="buku-info">
+              <h4>Kecerdasan Buatan</h4>
+              <p>Prof. Siti Rahayu</p>
+              <div class="buku-rate">★★★★☆</div>
+            </div>
+          </div>
+          <div class="buku">
+            <div class="buku-cover" style="background: linear-gradient(135deg, #300a40, #8b1fb8)">
+              🗄️
+            </div>
+            <div class="buku-info">
+              <h4>Sistem Basis Data</h4>
+              <p>Ir. Budi Santoso</p>
+              <div class="buku-rate">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM PEMINJAMAN -->
+      <section id="peminjaman">
+        <div class="sec-head">
+          <h2>
+            Form
+            <em>Peminjaman</em>
+          </h2>
+          <p>Isi formulir berikut untuk meminjam buku</p>
+        </div>
+        <div class="form-wrap">
+          <form id="peminjamanForm" novalidate>
+            <div class="fg">
+              <label>
+                Nama Lengkap
+                <span class="req">*</span>
+              </label>
+              <input type="text" id="namaPeminjam" placeholder="Nama lengkap Anda" required />
+              <span class="err" id="err-namaPeminjam"></span>
+            </div>
+            <div class="fg">
+              <label>
+                Alamat Email
+                <span class="req">*</span>
+              </label>
+              <input type="email" id="emailPeminjam" placeholder="contoh@email.com" required />
+              <span class="err" id="err-emailPeminjam"></span>
+            </div>
+            <div class="fg">
+              <label>
+                Nomor Telepon
+                <span class="req">*</span>
+              </label>
+              <input type="number" id="nomorHP" placeholder="081234567890" required min="1" />
+              <span class="err" id="err-nomorHP"></span>
+            </div>
+            <div class="fg">
+              <label>
+                Kategori Buku
+                <span class="req">*</span>
+              </label>
+              <select id="kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="informatika">Ilmu Komputer & Informatika</option>
+                <option value="teknik">Teknik & Rekayasa</option>
+                <option value="ekonomi">Ekonomi & Bisnis</option>
+                <option value="hukum">Hukum & Ilmu Sosial</option>
+                <option value="kedokteran">Kedokteran & Kesehatan</option>
+              </select>
+              <span class="err" id="err-kategori"></span>
+            </div>
+            <div class="fg">
+              <label>
+                Judul Buku
+                <span class="req">*</span>
+              </label>
+              <input type="text" id="judulBuku" placeholder="Masukkan judul buku" required />
+              <span class="err" id="err-judulBuku"></span>
+            </div>
+            <div class="fg">
+              <label>
+                Durasi Peminjaman
+                <span class="req">*</span>
+              </label>
+              <div class="rg">
+                <label class="rl">
+                  <input type="radio" name="durasi" value="7" required />
+                  7 Hari
+                </label>
+                <label class="rl">
+                  <input type="radio" name="durasi" value="14" />
+                  14 Hari
+                </label>
+                <label class="rl">
+                  <input type="radio" name="durasi" value="30" />
+                  30 Hari
+                </label>
+              </div>
+              <span class="err" id="err-durasi"></span>
+            </div>
+            <div class="fg">
+              <label>
+                Format
+                <span class="req">*</span>
+              </label>
+              <div class="cg">
+                <label class="cl">
+                  <input type="checkbox" name="format" value="pdf" />
+                  PDF
+                </label>
+                <label class="cl">
+                  <input type="checkbox" name="format" value="epub" />
+                  EPUB
+                </label>
+                <label class="cl">
+                  <input type="checkbox" name="format" value="fisik" />
+                  Buku Fisik
+                </label>
+              </div>
+              <span class="err" id="err-format"></span>
+            </div>
+            <div class="form-act">
+              <button type="reset" class="btn btn-o">Reset</button>
+              <button type="submit" class="btn btn-p">Kirim Peminjaman</button>
+            </div>
+            <div class="suc" id="successMsg">✅ Peminjaman berhasil dikirim! Cek email Anda.</div>
+          </form>
+        </div>
+      </section>
+
+      <!-- KATALOG DINAMIS -->
+      <section id="daftar-item">
+        <div class="sec-head">
+          <h2>
+            Katalog
+            <em>Buku</em>
+          </h2>
+          <p>Tambah atau hapus buku tanpa reload halaman</p>
+        </div>
+        <div class="k-ctrl">
+          <div class="add-f">
+            <input type="text" id="inputJudul" placeholder="Judul buku..." />
+            <input type="text" id="inputPenulis" placeholder="Penulis..." />
+            <input type="number" id="inputHarga" placeholder="Harga (Rp)" min="0" />
+            <button class="btn btn-p" onclick="tambahItem()">+ Tambah</button>
+          </div>
+          <span class="k-count" id="itemCount">0 buku</span>
+        </div>
+        <div class="k-list" id="itemList"></div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="ft">
+        <div class="ft-brand">
+          <h3>📚 DigiLib UMSU</h3>
+          <p>Universitas Muhammadiyah Sumatera Utara</p>
+        </div>
+        <div class="ft-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#peminjaman">Peminjaman</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h4>Kontak</h4>
+          <p>📧 perpus@umsu.ac.id</p>
+          <p>📍 Jl. Kapten Mukhtar Basri, Medan</p>
+          <p>🕐 Sen–Jum: 08.00–16.00</p>
+        </div>
+      </div>
+      <div class="ft-bot">
+        © 2025 Perpustakaan Digital UMSU · Fakultas Ilmu Komputer dan Teknologi Informasi
+      </div>
+    </footer>
+
+    <script>
+      // ── DATA ──
+      let daftarBuku = [
+        { id: 1, judul: 'Pemrograman Web Dasar', penulis: 'Dr. Ahmad Fauzi', harga: 85000 },
+        { id: 2, judul: 'Kecerdasan Buatan', penulis: 'Prof. Siti Rahayu', harga: 120000 },
+        { id: 3, judul: 'Sistem Basis Data', penulis: 'Ir. Budi Santoso', harga: 95000 },
+        { id: 4, judul: 'Jaringan Komputer', penulis: 'Dr. Fitra Lestari', harga: 78000 },
+        { id: 5, judul: 'Algoritma & Struktur Data', penulis: 'Dr. Halim Maulana', harga: 110000 },
+      ];
+      let nextId = 6;
+
+      function rp(n) {
+        return 'Rp ' + parseInt(n).toLocaleString('id-ID');
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function render() {
+        const el = document.getElementById('itemList');
+        const ct = document.getElementById('itemCount');
+        ct.textContent = daftarBuku.length + ' buku';
+        if (!daftarBuku.length) {
+          el.innerHTML = '<div class="k-empty">📭 Belum ada buku. Tambahkan di atas.</div>';
+          return;
+        }
+        el.innerHTML = daftarBuku
+          .map(
+            (b, i) => `
+        <div class="k-row" id="item-${b.id}">
+          <div class="k-num">${i + 1}</div>
+          <div class="k-det"><div class="k-judul">📚 ${esc(b.judul)}</div><div class="k-pen">✍️ ${esc(b.penulis)}</div></div>
+          <div class="k-hrg">${rp(b.harga)}</div>
+          <button class="btn-del" onclick="hapus(${b.id})">🗑 Hapus</button>
+        </div>`
+          )
+          .join('');
+      }
+
+      function tambahItem() {
+        const j = document.getElementById('inputJudul').value.trim();
+        const p = document.getElementById('inputPenulis').value.trim();
+        const h = parseInt(document.getElementById('inputHarga').value);
+        if (!j) {
+          alert('Judul tidak boleh kosong!');
+          return;
+        }
+        if (!p) {
+          alert('Penulis tidak boleh kosong!');
+          return;
+        }
+        if (!h || h <= 0) {
+          alert('Harga harus angka positif!');
+          return;
+        }
+        daftarBuku.push({ id: nextId++, judul: j, penulis: p, harga: h });
+        document.getElementById('inputJudul').value = '';
+        document.getElementById('inputPenulis').value = '';
+        document.getElementById('inputHarga').value = '';
+        render();
+      }
+
+      function hapus(id) {
+        const b = daftarBuku.find((x) => x.id === id);
+        if (b && confirm(`Hapus "${b.judul}"?`)) {
+          daftarBuku = daftarBuku.filter((x) => x.id !== id);
+          render();
+        }
+      }
+
+      // ── VALIDASI ──
+      function showErr(id, msg) {
+        const e = document.getElementById('err-' + id);
+        const i = document.getElementById(id);
+        if (e) e.textContent = msg;
+        if (i) {
+          i.classList.remove('valid');
+          i.classList.add('invalid');
+        }
+      }
+      function clrErr(id) {
+        const e = document.getElementById('err-' + id);
+        const i = document.getElementById(id);
+        if (e) e.textContent = '';
+        if (i) {
+          i.classList.remove('invalid');
+          i.classList.add('valid');
+        }
+      }
+      function isEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      }
+
+      function validate() {
+        let ok = true;
+        const nama = document.getElementById('namaPeminjam').value.trim();
+        if (!nama) {
+          showErr('namaPeminjam', '⚠️ Nama tidak boleh kosong.');
+          ok = false;
+        } else if (nama.length < 3) {
+          showErr('namaPeminjam', '⚠️ Nama minimal 3 karakter.');
+          ok = false;
+        } else clrErr('namaPeminjam');
+
+        const email = document.getElementById('emailPeminjam').value.trim();
+        if (!email) {
+          showErr('emailPeminjam', '⚠️ Email tidak boleh kosong.');
+          ok = false;
+        } else if (!isEmail(email)) {
+          showErr('emailPeminjam', '⚠️ Format email tidak valid.');
+          ok = false;
+        } else clrErr('emailPeminjam');
+
+        const hp = document.getElementById('nomorHP').value.trim();
+        const hpn = parseInt(hp);
+        if (!hp) {
+          showErr('nomorHP', '⚠️ Nomor HP tidak boleh kosong.');
+          ok = false;
+        } else if (isNaN(hpn) || hpn <= 0) {
+          showErr('nomorHP', '⚠️ Nomor HP harus angka positif.');
+          ok = false;
+        } else if (hp.length < 9 || hp.length > 13) {
+          showErr('nomorHP', '⚠️ Nomor HP 9–13 digit.');
+          ok = false;
+        } else clrErr('nomorHP');
+
+        const kat = document.getElementById('kategori').value;
+        if (!kat) {
+          showErr('kategori', '⚠️ Pilih kategori buku.');
+          document.getElementById('kategori').classList.add('invalid');
+          ok = false;
+        } else {
+          clrErr('kategori');
+          document.getElementById('kategori').classList.remove('invalid');
+          document.getElementById('kategori').classList.add('valid');
+        }
+
+        const judul = document.getElementById('judulBuku').value.trim();
+        if (!judul) {
+          showErr('judulBuku', '⚠️ Judul tidak boleh kosong.');
+          ok = false;
+        } else clrErr('judulBuku');
+
+        if (!document.querySelector('input[name="durasi"]:checked')) {
+          document.getElementById('err-durasi').textContent = '⚠️ Pilih durasi.';
+          ok = false;
+        } else document.getElementById('err-durasi').textContent = '';
+        if (!document.querySelectorAll('input[name="format"]:checked').length) {
+          document.getElementById('err-format').textContent = '⚠️ Pilih minimal satu format.';
+          ok = false;
+        } else document.getElementById('err-format').textContent = '';
+        return ok;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        render();
+        document.getElementById('peminjamanForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (validate()) {
+            const s = document.getElementById('successMsg');
+            s.style.display = 'block';
+            s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              document.getElementById('peminjamanForm').reset();
+              s.style.display = 'none';
+              document
+                .querySelectorAll('.valid,.invalid')
+                .forEach((el) => el.classList.remove('valid', 'invalid'));
+            }, 3000);
+          }
+        });
+        ['namaPeminjam', 'emailPeminjam', 'nomorHP'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('blur', validate);
+        });
+        document.getElementById('navToggle').addEventListener('click', () => {
+          document.getElementById('navLinks').classList.toggle('open');
+        });
+        document.getElementById('inputJudul').addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') tambahItem();
+        });
+      });
+    </script>
+  </body>
+</html>
